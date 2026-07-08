@@ -1,0 +1,9 @@
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background:transparent;
+}
+.navbar__links{list-style:none;display:flex;gap:1rem;margin:0;padding:0}
+.navbar__logo{font-weight:700}

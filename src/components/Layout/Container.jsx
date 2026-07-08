@@ -1,0 +1,7 @@
+const Container = ({ children, className = '' }) => {
+  return (
+    <div className={`max-w-[1400px] mx-auto px-6 md:px-8 lg:px-10 xl:px-12 ${className}`}>{children}</div>
+  );
+};
+
+export default Container;

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* ensure in-page anchor jumps account for the fixed navbar (80px) */
+html { scroll-padding-top: 80px; }
+
+body{
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(11,27,48,0.6), transparent), radial-gradient(900px 500px at 90% 90%, rgba(88,20,100,0.35), transparent), #050816;
+  color:var(--text, #ffffff);
+  overflow-x:hidden;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#5B5FFF;
+  border-radius:20px;
+}
+
+:root{
+  --bg:#050816;
+  --primary:#5B5FFF;
+  --accent:#00E7FF;
+  --muted:rgba(255,255,255,0.12);
+  --glass: rgba(255,255,255,0.04);
+  --text: #E6EEF8;
+}
+
+.glass-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+
+.btn-primary{
+  background: var(--primary);
+  color: #000;
+  padding: 0.6rem 1.1rem;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+.btn-ghost{
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+}
+
+.floating-blob{
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{ transform: translateY(0) translateX(0) scale(1); }
+  50%{ transform: translateY(-18px) translateX(6px) scale(1.03); }
+  100%{ transform: translateY(0) translateX(0) scale(1); }
+}
+
+.hero-title-large{
+  font-size: clamp(3.75rem, 8vw, 8rem);
+  line-height: 0.95;
+}
+
+.glass-preview{
+  box-shadow: 0 12px 40px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Loader logo styling + animations */
+.loader-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.loader-logo{
+  width: 18rem;
+  max-width: 82vw;
+  height: auto;
+  display:block;
+  transform-origin:center;
+  animation: loader-pop 420ms cubic-bezier(.2,.8,.2,1) both, loader-wobble 900ms ease-in-out 520ms infinite;
+}
+
+@media (min-width: 1280px){
+  .loader-logo{ width: 22rem; }
+}
+
+@keyframes loader-pop{
+  from{ transform: scale(0.7); opacity: 0; }
+  to{ transform: scale(1); opacity: 1; }
+}
+
+@keyframes loader-wobble{
+  0%{ transform: rotate(0deg) translateX(0); }
+  25%{ transform: rotate(-2deg) translateX(-6px); }
+  50%{ transform: rotate(2deg) translateX(6px); }
+  75%{ transform: rotate(-1deg) translateX(-3px); }
+  100%{ transform: rotate(0deg) translateX(0); }
+}
